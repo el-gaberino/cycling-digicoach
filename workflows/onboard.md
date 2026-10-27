@@ -1,13 +1,13 @@
 # Workflow — Onboard (first run)
 
-**Triggers:** `/onboard`, "set me up", or any coaching request when `athlete/PROFILE.md` doesn't exist. It turns intervals.icu data plus one intake conversation into the athlete's own files in `athlete/`. Plan for ~20–30 minutes. **The athlete is new to this system:** explain each step in a sentence, avoid jargon (or define it once), and never assume they know a file or a template ID.
+**Triggers:** `/onboard`, "set me up", or any coaching request when `athlete/PROFILE.md` doesn't exist. It turns intervals.icu data plus one intake conversation into the athlete's own files in `athlete/`. Plan for ~20–30 minutes (~15 if they skip the optional section). **The athlete is new to this system:** explain each step in a sentence, avoid jargon (or define it once), and never assume they know a file or a template ID.
 
 **Ends with:** `athlete/` filled from `templates/athlete/`, a reviewed PROFILE, one commit, and a pointer to `/block-plan`.
 
 **When the data and the intake disagree:**
 - **Data wins** for what happened: weekly hours, ride types, power, HR, past race results.
 - **The athlete wins** for who they are and what they want: name, location, goals, races, preferences, injuries.
-- **Weight and age:** use what the athlete says; note the intervals.icu value if it differs by more than ~2 kg or a year, and suggest they update intervals.icu.
+- **Weight and age:** use what the athlete says (if they skipped fueling, use intervals.icu's weight and say so); note the intervals.icu value if it differs by more than ~2 kg or a year, and suggest they update intervals.icu.
 - **Every disagreement gets named** in the review (§5), never silently resolved.
 
 ---
@@ -20,12 +20,12 @@
    - the number of rides in the last 4 weeks and the most recent ride's date and name (`get_recent_activities(days_back=28, limit=5)`).
 
    A wrong athlete ID is the most common setup mistake. If they hesitate, stop and re-check `.env` (`workflows/setup.md` §4). **Don't write email or date of birth** from the profile into any file.
-4. Say what happens next in two lines: you'll pull their data, ask one batch of questions, write their files, and they'll review the result.
+4. Say what happens next in two lines: you'll pull their data, go through a short set of questions one topic at a time, write their files, and they'll review the result.
 
 ## 1. Pull data (scoped; one call each)
 | Call | For |
 |---|---|
-| `get_sport_settings` | FTP (indoor/outdoor), LTHR, Max HR, and power/HR zone tables for the Ride group. Older connector versions return FTP only; whatever's missing becomes an intake question (Q8). |
+| `get_sport_settings` | FTP (indoor/outdoor), LTHR, Max HR, and power/HR zone tables for the Ride group. Older connector versions return FTP only; whatever's missing becomes an intake question (topic 6, FTP and heart rate). |
 | `get_fitness_summary` | CTL, ATL, TSB (if TSB is missing, it's CTL − ATL) |
 | `get_load_summary(start_date=<Monday 12 full weeks ago>, end_date=<last Sunday>)` | **Actual** weekly hours, hard days, longest rides: the basis for the time budget. Use `totals.median_ride_hours_full_weeks` and the min/max, not the mean (one big week skews it); weeks marked `partial` don't count. |
 | `get_load_summary(start_date=<Monday ~52 weeks ago>, end_date=<last Sunday>, totals_only=true)` | Twelve-month hours, load, median week, and the five longest rides (~1 KB). |
@@ -40,28 +40,50 @@
 
 **Present a short summary before asking anything**, in plain words: FTP/LTHR/Max HR as intervals.icu has them (and what's missing), the last 12 weeks' median and range of weekly hours, the ride mix (road / gravel / MTB / indoor / commutes), CTL now, the power profile, wellness data yes/no, and any races found on the calendar.
 
-## 2. Intake (ask all at once; two messages at most)
-Number the questions so they can answer by number. **"Don't know" and "skip" are fine answers;** those fields become TBD.
+## 2. Intake (preview first, then one topic at a time)
+**Don't send a wall of questions.** Show the whole list once so they know what's coming, then go topic by topic, **2–3 short questions per message**. After each answer, acknowledge it in a line (and mention anything the data already shows, e.g. "your rides cluster on Saturdays, so I'll treat that as your long-ride day unless you say otherwise"), then move to the next topic. **"Don't know" and "skip" are always fine;** those fields become TBD.
 
-**Round 1 — needed to plan:**
-1. **Name** (or what to call you), **location** (city/region), **age**.
-2. **Riding background:** disciplines, years riding, racing experience.
-3. **Target events.**
+**2a. The preview.** Send this as one message (adapt the wording, keep it short):
+
+> Here's everything I'll ask, so you can see it all up front. We'll go one topic at a time; short answers are fine.
+>
+> **The essentials** (needed to plan your training):
+> 1. **You:** name, where you live, age, riding background
+> 2. **Your races:** what, when, how long, how important, and what would make the season a success
+> 3. **Your week:** hours you usually have, your rest day, group rides, commutes
+> 4. **Your body:** injuries, aches, anything a PT is working on
+> 5. **Strength:** what you do now and what equipment you have
+> 6. **FTP and heart rate:** how your numbers were set
+>
+> **Optional** (you can skip this whole section):
+> 7. **Fueling:** what you eat and drink on long rides
+> 8. **Setup:** trainer, wellness device, calendar, bikes
+>
+> Ready? Let's start with you.
+
+**2b. The essentials, one topic per message.**
+1. **You.** What should I call you? Where do you live (city/region)? How old are you, and what's your riding background (disciplines, years, racing)?
+2. **Your races.**
    - *If races were found on the calendar:* "I found these on your intervals.icu calendar: <list>. Which are you racing, and is the priority right?"
-   - For each event: the **exact name** (as it would appear in a ride title), date, distance, expected duration, surface and bike, and priority (**A** = the season's goal, **B** = important, **C** = training race). Done it before? Which year(s), and what happened?
-4. **Time:** hours per week in a **normal** week, a **busy** week (the floor you can protect), and a **great** week (the ceiling).
-5. **Weekly shape:** usual rest day, any regular group ride (day, what it's like), commutes (routes, length), when long rides happen, and anything the plan must work around (family, work, travel).
-6. **Body:** injuries, recurring pain, or anything a PT/physio is treating. What fails first on a long ride (back, neck, hands, knees, legs, stomach)?
-7. **Strength:** what you do now (or nothing), how many sessions a week you'd realistically do, and the equipment and space you have.
-8. **FTP and heart rate:** how was the current FTP set (test protocol, date)? Indoor and outdoor different? Power meter on each bike? *(If `get_sport_settings` didn't return them:* LTHR and Max HR, if known, from intervals.icu → Settings → the Ride sport, or a recent test.)
+   - For each target event: the **exact name** (as it would appear in a ride title), date, distance, expected duration, surface and bike, and priority (**A** = the season's goal, **B** = important, **C** = training race). Done it before? Which year(s), and what happened?
+   - What would make this season a success?
+   - *Ask for one race at a time if they have several.*
+3. **Your week.**
+   - Hours per week in a **normal** week, a **busy** week (the floor you can protect), and a **great** week (the ceiling).
+   - Usual rest day, any regular group ride (day, what it's like), commutes, when long rides happen, and anything the plan must work around (family, work, travel).
+   - *Split into two messages if the first answer is long.*
+4. **Your body.** Any injuries, recurring pain, or anything a PT/physio is treating? What fails first on a long ride (back, neck, hands, knees, legs, stomach)?
+5. **Strength.** What do you do now (or nothing)? How many sessions a week would you realistically do? What equipment and space do you have?
+6. **FTP and heart rate.** How was your current FTP set (test, date)? Indoor and outdoor different? Power meter on each bike? *(If `get_sport_settings` didn't return them: LTHR and Max HR, if known, from intervals.icu → Settings → the Ride sport, or a recent test.)*
 
-**Round 2 — fills in the details (can be skipped now and added later):**
-9. **Fueling:** weight; what you eat and drink on long rides now (roughly g carbs/hr if known); allergies or foods you avoid; daily caffeine; any GI trouble or cramping in races.
-10. **Indoor:** run hot on the trainer? Cooling setup?
-11. **Wellness:** which device syncs HRV/RHR/sleep to intervals.icu, if any?
-12. **Calendar:** is a personal calendar connected to Claude (e.g. Google Calendar)? If not, check-ins will just ask about the week.
-13. **Bikes:** what you ride (race bike, training bike, trainer and app); singlespeed?
-14. **Why:** what would make this season a success?
+**2c. The optional section.** Before asking, say something like:
+
+> That's the essentials. The last two topics are optional. You can skip both and we'll fill them in when they come up. Answering now gives your coach a fuller picture from day one, which makes the first plans fit you better. Want to do them, or skip?
+
+If they skip, mark every field TBD and move on. If they go ahead:
+
+7. **Fueling.** Your weight; what you eat and drink on long rides now (roughly g carbs/hr if you know it); allergies or foods you avoid; daily caffeine; any GI trouble or cramping in races.
+8. **Setup.** Do you run hot on the trainer (cooling setup)? Which device syncs HRV/RHR/sleep to intervals.icu, if any? Is a personal calendar connected to Claude (e.g. Google Calendar)? What bikes do you ride (race bike, training bike, trainer and app); singlespeed?
 
 ## 3. Decide modules and the starting point
 - **Modules** (`athlete/PROFILE.md` → Active modules):
@@ -69,14 +91,14 @@ Number the questions so they can answer by number. **"Don't know" and "skip" are
   - `singlespeed` if they race or train singlespeed;
   - `body-care` if they have PT prescriptions or want a daily mobility card on the calendar. Explain it in one line and let them choose.
 - **Time budget — a decision, made with the athlete.** Compare their typical / floor / ceiling with the 12-week median and range. If the stated "normal" is well above what the data shows, **propose** building the typical week from the data ("weeks start from real capacity", `coaching/PLANNING.md`) and say what that means in one line (e.g. "plan for 6 h; anything above is a bonus"). Same check for the floor: if most recent weeks were below it, say so. **Put the proposal in the §5 review as a choice; the athlete decides.**
-- **Zones:** power and HR zones from the `get_sport_settings` zone tables (they match intervals.icu). If those are missing, compute power zones from FTP with the percentages and rounding in `workflows/ftp-change.md` step 1, and HR zones from LTHR (Q8). If LTHR is unknown, leave HR zones TBD, record the highest HR seen recently as a placeholder Max HR (labeled observed), and suggest a test.
+- **Zones:** power and HR zones from the `get_sport_settings` zone tables (they match intervals.icu). If those are missing, compute power zones from FTP with the percentages and rounding in `workflows/ftp-change.md` step 1, and HR zones from LTHR (topic 6). If LTHR is unknown, leave HR zones TBD, record the highest HR seen recently as a placeholder Max HR (labeled observed), and suggest a test.
 - **Ride-type IF:** copy the calibration result (category × duration, median IF, n) into PROFILE if it was run; otherwise leave the table pointing at `coaching/PLANNING.md` §7 defaults.
 - **Strength program:** pick by where the season is (`coaching/STRENGTH_MOBILITY.md` → Strength by phase):
   - **Next A race more than ~16 weeks away:** the off-season (strength-led) program.
   - **Closer:** the default Session A/B (Current A/B sessions).
-  - Adapt to their equipment with the substitutions table (under Equipment). Match the session count to Q7.
+  - Adapt to their equipment with the substitutions table (under Equipment). Match the session count to their answer in topic 5 (Strength).
   - Loads stay "establish at first session". Never lifted: start with the lowest-complexity variants and say so.
-- **Fueling:** fill what they told you. Any rate they haven't actually done is TBD, with a starting point from `coaching/NUTRITION.md` labeled **estimate**.
+- **Fueling:** fill what they told you (or TBD if they skipped the optional section). Any rate they haven't actually done is TBD, with a starting point from `coaching/NUTRITION.md` labeled **estimate**.
 
 ## 4. Write the files
 Copy from `templates/athlete/` into `athlete/`. Always: `PROFILE.md`, `STATE.md`, `LOG.md`, `SESSION_LOG.md`, `STRENGTH_LOG.md`, `RACE_HISTORY.md`, `FUELING.md`. Only with the module: `SINGLESPEED.md` (singlespeed), `Daily Body Care.md` and `BODY_CARE_CARDS.md` (body-care). Also create the empty folders `races/`, `reviews/`, `references/` (with a `.gitkeep`).

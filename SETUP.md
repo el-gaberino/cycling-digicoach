@@ -47,7 +47,13 @@ If you stop halfway, open a session in the folder later and type `/setup`. It pi
 
 ## Part 3 — Onboard
 
-In a new session in the folder, type **`/onboard`**. Claude pulls your data, asks one batch of questions (races, hours per week, injuries, strength, fueling), writes your profile, and shows you a summary to correct. Then run **`/block-plan`** to plan up to your first race, and **`/weekly-checkin`** each week after that.
+In a new session in the folder, type **`/onboard`**. Claude pulls your data, shows you everything it's going to ask, then goes one topic at a time with a few short questions each. Short answers and "don't know" are fine. At the end it writes your profile and shows you a summary to correct.
+
+**What it asks** (handy to have in mind beforehand):
+- **The essentials:** you (location, age, background) · your races (dates, distances, priority, goals) · your week (hours, rest day, group rides, commutes) · your body (injuries, aches, PT work) · strength (what you do, equipment) · how your FTP and heart-rate numbers were set.
+- **Optional, skippable as a whole:** fueling on long rides · setup (trainer, wellness device, calendar, bikes).
+
+Then run **`/block-plan`** to plan up to your first race, and **`/weekly-checkin`** each week after that.
 
 ---
 

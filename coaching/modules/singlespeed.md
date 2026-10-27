@@ -1,6 +1,6 @@
 # Module — Singlespeed
 
-*Template v1.0.* Active when `athlete/PROFILE.md` → Active modules lists `singlespeed`. The athlete's gear library, race gear log, and gear-by-ride notes live in `athlete/SINGLESPEED.md`.
+*Cycling DigiCoach v1.0.* Active when `athlete/PROFILE.md` → Active modules lists `singlespeed`. The athlete's gear library, race gear log, and gear-by-ride notes live in `athlete/SINGLESPEED.md`.
 
 ---
 

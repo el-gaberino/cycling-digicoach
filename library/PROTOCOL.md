@@ -1,6 +1,6 @@
 # Protocol Reference — readiness & metrics
 
-*Template v1.0.* **The distilled working reference for readiness decisions and metric definitions.** The full upstream protocol (Section 11 v11.22, 175 KB, MIT) is in `library/SECTION_11_upstream.md`. **Don't load the upstream copy routinely.** Grep it for one specific definition if something here is missing. Much of it assumes a `sync.py` data pipeline that this setup doesn't run.
+*Cycling DigiCoach v1.0.* **The distilled working reference for readiness decisions and metric definitions.** The full upstream protocol (Section 11 v11.22, 175 KB, MIT) is in `library/SECTION_11_upstream.md`. **Don't load the upstream copy routinely.** Grep it for one specific definition if something here is missing. Much of it assumes a `sync.py` data pipeline that this setup doesn't run.
 
 *The readiness ladder is computed by the MCP tool **`get_readiness_snapshot`**, so use it rather than computing by hand. Its conventions:*
 - *Baselines are the mean of the prior 28 days (configurable); a 7-day HRV mean is reported as a trend.*

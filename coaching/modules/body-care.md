@@ -1,6 +1,6 @@
 # Module — Body Care
 
-*Template v1.0.* Active when `athlete/PROFILE.md` → Active modules lists `body-care`.
+*Cycling DigiCoach v1.0.* Active when `athlete/PROFILE.md` → Active modules lists `body-care`.
 
 **Body Care** is the athlete's daily off-bike layer: mobility, activation, and any PT or physio prescriptions, done every day in small doses. It's not training load. It carries little fatigue and counts separately from ride hours. Generic routines: `coaching/STRENGTH_MOBILITY.md` → Mobility Structure.
 

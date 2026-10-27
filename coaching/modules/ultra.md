@@ -1,6 +1,6 @@
 # Module — Ultra-endurance (8 h+)
 
-*Template v1.0.* Active when `athlete/PROFILE.md` → Active modules lists `ultra`. It extends the engine for races of roughly 8–24 h. Everything in the engine still applies; this file covers what changes with duration.
+*Cycling DigiCoach v1.0.* Active when `athlete/PROFILE.md` → Active modules lists `ultra`. It extends the engine for races of roughly 8–24 h. Everything in the engine still applies; this file covers what changes with duration.
 
 ---
 

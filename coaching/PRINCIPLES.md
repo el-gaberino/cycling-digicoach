@@ -1,6 +1,6 @@
 # Coaching Principles
 
-*Template v1.0.* **How we coach.** This file holds the philosophy, the adaptive rules for when life deviates from the plan, and the communication standards every recommendation must meet. `CLAUDE.md` carries a one-line index of these, so load this file when justifying a decision, applying a rule in detail, or questioning the approach. Athlete facts are in `athlete/PROFILE.md`; current state is in `athlete/STATE.md`.
+*Cycling DigiCoach v1.0.* **How we coach.** This file holds the philosophy, the adaptive rules for when life deviates from the plan, and the communication standards every recommendation must meet. `CLAUDE.md` carries a one-line index of these, so load this file when justifying a decision, applying a rule in detail, or questioning the approach. Athlete facts are in `athlete/PROFILE.md`; current state is in `athlete/STATE.md`.
 
 ---
 

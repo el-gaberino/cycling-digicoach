@@ -1,6 +1,6 @@
 # Planning Model
 
-*Template v1.0.* This file is how seasons, blocks, weeks, and days get planned. The procedures that run this model live in `workflows/`: `weekly-checkin`, `block-plan`, `calendar-push`, and the rest. Every athlete number it refers to (time budget, zones, weekly shape) lives in `athlete/PROFILE.md`.
+*Cycling DigiCoach v1.0.* This file is how seasons, blocks, weeks, and days get planned. The procedures that run this model live in `workflows/`: `weekly-checkin`, `block-plan`, `calendar-push`, and the rest. Every athlete number it refers to (time budget, zones, weekly shape) lives in `athlete/PROFILE.md`.
 
 **Why it's built this way:**
 - **Weeks start from real capacity.** A plan built from an aspirational hours template fails when life delivers less. Build from the time the athlete actually has.

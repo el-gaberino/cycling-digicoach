@@ -1,6 +1,6 @@
 # Section 11 — Workout Reference Library
 
-*Template v1.0.*  
+*Cycling DigiCoach v1.0.*  
 **Companion to:** Section 11 B — AI Training Plan Protocol (`library/SECTION_11_upstream.md`)
 
 ---
@@ -767,7 +767,7 @@ The catalog above is cycling-focused. For multi-sport or alternative-sport athle
 
 ## Version History
 
-Template v1.0, derived from Section 11 workout reference (CrankAddict/section-11, MIT).
+Cycling DigiCoach v1.0, derived from Section 11 workout reference (CrankAddict/section-11, MIT).
 
 ---
 

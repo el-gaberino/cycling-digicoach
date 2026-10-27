@@ -1,6 +1,6 @@
 # Nutrition
 
-*Template v1.0.*
+*Cycling DigiCoach v1.0.*
 
 **Reference module: the science and decision logic.** **For the athlete's own numbers, load `athlete/FUELING.md`**, which governs where the two disagree. Load this module for *why* questions. Ultra-length carriage, aid and resupply: `coaching/modules/ultra.md` (if active).
 

@@ -1,13 +1,13 @@
 # Setup
 
-This gets you from nothing to a working AI cycling coach that reads your intervals.icu data. **Claude does most of the work.** You install one app, make an empty folder, and paste one message. Claude then walks you through the rest and asks before running anything.
+This gets you from nothing to a working Cycling DigiCoach, an AI cycling coach that reads your intervals.icu data. **Claude does most of the work.** You install one app, make an empty folder, and paste one message. Claude then walks you through the rest and asks before running anything.
 
 **Time:** ~30 minutes for setup, then ~20–30 minutes for onboarding.
 
 ## What you need first
 - **A paid Claude plan** (Pro or Max) — Claude Code needs one.
 - **An intervals.icu account** with your rides syncing into it (from Garmin, Wahoo, Strava, Zwift, etc.). Free is fine. A few months of history makes the coaching much better.
-- **A GitHub account**, and Gabe's invite to the `cycling-coach-template` repository accepted (check your email, or github.com/notifications).
+- **A GitHub account**, and Gabe's invite to the `cycling-digicoach` repository accepted (check your email, or github.com/notifications).
 - A Mac or a Windows PC.
 
 ---
@@ -16,14 +16,14 @@ This gets you from nothing to a working AI cycling coach that reads your interva
 
 1. **Install the Claude desktop app** from claude.ai/download and sign in.
 2. **Make an empty folder** for your coach, for example:
-   - Mac: a folder named `Cycling-Coach` in your home folder
-   - Windows: `C:\Users\<you>\Cycling-Coach`
+   - Mac: a folder named `Cycling-DigiCoach` in your home folder
+   - Windows: `C:\Users\<you>\Cycling-DigiCoach`
 
    Your training files will live here. If you use a synced folder (iCloud, OneDrive, Dropbox), it doubles as a backup.
 3. In the Claude app, open the **Code** tab and start a new session **in that folder**.
 4. **Paste this message** and send it:
 
-   > I'm setting up the cycling coach from https://github.com/el-gaberino/cycling-coach-template. This folder is empty. First ask me whether I'm on Mac or Windows. Then help me install Git and the GitHub CLI if I don't have them, sign in to GitHub with `gh auth login --web` and run `gh auth setup-git`, and clone that repo into this folder with `gh repo clone el-gaberino/cycling-coach-template .`. When it's cloned, read `workflows/setup.md` in it and follow it with me step by step.
+   > I'm setting up Cycling DigiCoach from https://github.com/el-gaberino/cycling-digicoach. This folder is empty. First ask me whether I'm on Mac or Windows. Then help me install Git and the GitHub CLI if I don't have them, sign in to GitHub with `gh auth login --web` and run `gh auth setup-git`, and clone that repo into this folder with `gh repo clone el-gaberino/cycling-digicoach .`. When it's cloned, read `workflows/setup.md` in it and follow it with me step by step.
 
 Claude will ask before each command. Some steps need you: clicking **Install** on a Git installer, typing a one-time code into a GitHub web page, or approving a password prompt. Claude will say exactly what to expect.
 
@@ -58,6 +58,6 @@ In a new session in the folder, type **`/onboard`**. Claude pulls your data, ask
 | Something else | Copy the exact error into the chat and ask Claude. Still stuck: send Gabe the error and what step you were on. |
 
 ## What's on your computer afterward
-- `Cycling-Coach/`: this folder. **`athlete/`** holds your data; everything else is the shared coaching engine.
+- `Cycling-DigiCoach/`: this folder. **`athlete/`** holds your data; everything else is the shared coaching engine.
 - `intervals-icu-mcp/` in your home folder: the connector. Your API key is in its `.env` file, which is never committed or shared.
 - Nothing is sent anywhere except to intervals.icu (your data) and Claude (your conversations).

@@ -1,6 +1,6 @@
 # Strength, Core & Mobility
 
-*Template v1.0.*
+*Cycling DigiCoach v1.0.*
 
 **Module file.** Loaded when discussing strength training, core work, mobility routines, dead hangs, or physical maintenance. Athlete profile and zones: `athlete/PROFILE.md`. Rules and communication standards: `coaching/PRINCIPLES.md`. Block-level strength dosing and lift placement: `coaching/PLANNING.md` §5–6.
 

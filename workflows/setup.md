@@ -18,7 +18,7 @@ Record the OS for the rest of the session.
 
 ## 1. Git remote for updates
 In this folder: `git remote -v`.
-- If `origin` points at `el-gaberino/cycling-coach-template`, rename it: `git remote rename origin upstream`. **Engine updates come from `upstream`; the athlete never pushes there.**
+- If `origin` points at `el-gaberino/cycling-digicoach`, rename it: `git remote rename origin upstream`. **Engine updates come from `upstream`; the athlete never pushes there.**
 - If `upstream` already exists, skip.
 - `git config user.name` and `git config user.email`: if they're empty, ask the athlete for a name and email and set them **for this repo only** (no `--global`). Local commits need them.
 

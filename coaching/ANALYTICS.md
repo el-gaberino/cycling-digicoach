@@ -1,6 +1,6 @@
 # Analytics
 
-*Template v1.0.* **Module file.** Loaded when analyzing ride data, doing weekly/monthly reviews, discussing metrics, or addressing commute analysis. Athlete profile and zones: `athlete/PROFILE.md`. Rules and communication standards: `coaching/PRINCIPLES.md`. The weekly planning model is in `coaching/PLANNING.md`.
+*Cycling DigiCoach v1.0.* **Module file.** Loaded when analyzing ride data, doing weekly/monthly reviews, discussing metrics, or addressing commute analysis. Athlete profile and zones: `athlete/PROFILE.md`. Rules and communication standards: `coaching/PRINCIPLES.md`. The weekly planning model is in `coaching/PLANNING.md`.
 
 ---
 

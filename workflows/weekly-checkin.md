@@ -21,6 +21,7 @@
 2. This week's shape: rest day, group ride, commutes, anything moving. *(No calendar connector: also ask for busy days, travel, and early starts.)*
 3. Weekend window and weather.
 4. *(If missing)* last week's lifts for `athlete/STRENGTH_LOG.md`, and RPE for last week's key session.
+5. *(First check-in only, if PROFILE's setup fields are TBD)* onboarding topic 8 (`workflows/onboard.md` §2c), with its why line. Fill PROFILE.
 
 ## 4. Decide
 1. **Tier** (floor / typical / ceiling / recovery), from the calendar, feel, and life. Separate a *time* decision from a *fatigue* decision (§8).

@@ -23,7 +23,7 @@
 ## 3. Capture while it's fresh
 Recall fades within a day of a hard long effort. Ask the athlete for:
 - **when** any limiter first spoke up, and whether resets cleared it;
-- **what they ate and drank** (log it in `athlete/FUELING.md` → Test log for rides ≥3 h);
+- **what they ate and drank** (log it in `athlete/FUELING.md` → Test log for rides ≥3 h). If FUELING is still mostly TBD, also ask onboarding topic 7 (`workflows/onboard.md` §2c) and fill the card;
 - **anything that surprised them.**
 
 ## 4. Record

@@ -5,7 +5,7 @@
 ## 1. Load
 - **`athlete/RACE_HISTORY.md`: the projection table, plus that race's recap** (Grep the race name). **Anchor every projection to the athlete's own finishes on that course before any model.** Models built from generic speed or FTP regularly miss by hours on long off-road races. If the race isn't in RACE_HISTORY yet, pull the history with `search_activities(<race name>)` → `get_activity_details`.
 - `coaching/PRINCIPLES.md` §1, **pacing ceilings by duration** (always NP/IF). 12 h+: `coaching/modules/ultra.md`.
-- `athlete/FUELING.md`: rates, carriage, caffeine, carb load, pre-race meal, alcohol cutoff.
+- `athlete/FUELING.md`: rates, carriage, caffeine, carb load, pre-race meal, alcohol cutoff. **Mostly TBD** (they skipped fueling at onboarding)? Ask onboarding topic 7 first (`workflows/onboard.md` §2c), with its why line, and fill the card.
 - `athlete/STATE.md`: the race's scoreboard. Any item that's still open becomes a race-week risk to name.
 - `athlete/SINGLESPEED.md` (singlespeed races only).
 - Anything already in `races/<race>/`.

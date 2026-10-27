@@ -61,29 +61,43 @@
 >
 > Ready? Let's start with you.
 
-**2b. The essentials, one topic per message.**
-1. **You.** What should I call you? Where do you live (city/region)? How old are you, and what's your riding background (disciplines, years, racing)?
+**2b. The essentials, one topic per message.** Open each topic with its **why line** (in italics, as below): one sentence, two at most, saying concretely what changes in their plan. No jargon (no "CTL", "scoreboard", "tier"). Then ask the questions.
+1. **You.**
+   *Why: this sets your local climate and season for heat, cold, and indoor months. Your age matters too: past 40, I build in more recovery between hard days.*
+   What should I call you? Where do you live (city/region)? How old are you, and what's your riding background (disciplines, years, racing)?
 2. **Your races.**
+   *Why: I plan backward from your main race. Each race gets a short list of things to prove before race day (like one ride of race length by a set date), and your past results there anchor your pacing and time goals.*
    - *If races were found on the calendar:* "I found these on your intervals.icu calendar: <list>. Which are you racing, and is the priority right?"
    - For each target event: the **exact name** (as it would appear in a ride title), date, distance, expected duration, surface and bike, and priority (**A** = the season's goal, **B** = important, **C** = training race). Done it before? Which year(s), and what happened?
    - What would make this season a success?
    - *Ask for one race at a time if they have several.*
 3. **Your week.**
+   *Why: every week gets built from the time you actually have. Your "busy week" number is the floor I design first, so a rough week still has a plan that works. Your rest day stays yours. I'll never suggest giving it up to fit in more riding.*
    - Hours per week in a **normal** week, a **busy** week (the floor you can protect), and a **great** week (the ceiling).
    - Usual rest day, any regular group ride (day, what it's like), commutes, when long rides happen, and anything the plan must work around (family, work, travel).
    - *Split into two messages if the first answer is long.*
-4. **Your body.** Any injuries, recurring pain, or anything a PT/physio is treating? What fails first on a long ride (back, neck, hands, knees, legs, stomach)?
-5. **Strength.** What do you do now (or nothing)? How many sessions a week would you realistically do? What equipment and space do you have?
-6. **FTP and heart rate.** How was your current FTP set (test, date)? Indoor and outdoor different? Power meter on each bike? *(If `get_sport_settings` didn't return them: LTHR and Max HR, if known, from intervals.icu → Settings → the Ride sport, or a recent test.)*
+4. **Your body.**
+   *Why: anything that tends to flare up gets planned around: strength and mobility work aimed at it, and quick resets on long rides. If a PT gave you exercises, theirs come first.*
+   Any injuries, recurring pain, or anything a PT/physio is treating? What fails first on a long ride (back, neck, hands, knees, legs, stomach)?
+5. **Strength.**
+   *Why: strength sessions get built around your equipment and space, and placed so they don't hurt your key rides (heavy legs never the day before a hard or long ride).*
+   What do you do now (or nothing)? How many sessions a week would you realistically do? What equipment and space do you have?
+6. **FTP and heart rate.**
+   *Why: every workout target is in watts from your FTP, so an old or guessed number makes every session too hard or too easy. If it looks stale, I'll suggest a test before the first hard block.*
+   How was your current FTP set (test, date)? Indoor and outdoor different? Power meter on each bike? *(If `get_sport_settings` didn't return them: LTHR and Max HR, if known, from intervals.icu → Settings → the Ride sport, or a recent test.)*
 
 **2c. The optional section.** Before asking, say something like:
 
-> That's the essentials. The last two topics are optional. You can skip both and we'll fill them in when they come up. Answering now gives your coach a fuller picture from day one, which makes the first plans fit you better. Want to do them, or skip?
+> That's the essentials. The last two topics are optional. You can skip both: I'll ask about fueling the first time you debrief a long ride or plan a race, and about your setup at your first check-in. Answering now gives your coach a fuller picture from day one, which makes the first plans fit you better. Want to do them, or skip?
 
 If they skip, mark every field TBD and move on. If they go ahead:
 
-7. **Fueling.** Your weight; what you eat and drink on long rides now (roughly g carbs/hr if you know it); allergies or foods you avoid; daily caffeine; any GI trouble or cramping in races.
-8. **Setup.** Do you run hot on the trainer (cooling setup)? Which device syncs HRV/RHR/sleep to intervals.icu, if any? Is a personal calendar connected to Claude (e.g. Google Calendar)? What bikes do you ride (race bike, training bike, trainer and app); singlespeed?
+7. **Fueling.**
+   *Why: I use this to set how many carbs per hour to practice on long rides, and to build race-day fueling from what your gut is actually used to, not a generic chart.*
+   Your weight; what you eat and drink on long rides now (roughly g carbs/hr if you know it); allergies or foods you avoid; daily caffeine; any GI trouble or cramping in races.
+8. **Setup.**
+   *Why: this tells me how far to trust your heart rate on the trainer, whether I can use your sleep and HRV to judge how recovered you are, and whether I can read your calendar to spot busy days.*
+   Do you run hot on the trainer (cooling setup)? Which device syncs HRV/RHR/sleep to intervals.icu, if any? Is a personal calendar connected to Claude (e.g. Google Calendar)? What bikes do you ride (race bike, training bike, trainer and app); singlespeed?
 
 ## 3. Decide modules and the starting point
 - **Modules** (`athlete/PROFILE.md` → Active modules):

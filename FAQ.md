@@ -29,10 +29,9 @@ Check-ins and debriefs are designed to be light (the connector does the heavy ma
 On your computer, in this folder. Your training data stays in intervals.icu; Claude reads it through the connector when you ask. Gabe can't see any of it. Nothing goes back to his repository.
 
 **How do I back it up?**
-Your `athlete/` folder exists only on your computer. Pick one:
-- Keep the whole folder in iCloud, OneDrive, or Dropbox.
+Your `athlete/` folder exists only on your computer. Avoid putting the coaching folder inside OneDrive or Dropbox (sync services can corrupt git's files). Pick one:
 - Time Machine (Mac) or File History (Windows).
-- Your own **private** GitHub repo: ask Claude to "create a private GitHub repo for my coaching data and push to it as `origin`". It will keep Gabe's repo as `upstream` for updates.
+- Your own **private** GitHub repo (the best option, since it also keeps history): ask Claude to "create a private GitHub repo for my coaching data and push to it as `origin`". It will keep Gabe's repo as `upstream` for updates.
 
 **Is my API key safe?**
 It's in `.env` inside the `intervals-icu-mcp` folder, which git ignores and Claude never prints. If it ever leaks (you pasted it somewhere, say), create a new key in intervals.icu → Settings → Developer Settings and update `.env`.

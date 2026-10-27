@@ -96,6 +96,22 @@ Use two **mixed** sessions rather than a lower/upper split:
 - **Cheapest purchase:** loadable dumbbell handles, if there's already a bar and plates. Adjustable dumbbells buy convenience over collar-fiddling. Kettlebells are unnecessary here.
 - **No box or low ceiling:** reverse lunges instead of step-ups; no box jumps or step-downs.
 
+**Substitutions when the default kit isn't there** (pick the first that fits the athlete's equipment):
+
+| Default | No barbell/rack | No suspension trainer (TRX) | No bands |
+|---|---|---|---|
+| Front squat / back squat | Goblet squat (DB or KB); heavy DB front-rack squat | — | — |
+| Deadlift | DB Romanian deadlift; single-leg RDL | — | — |
+| Bench press | DB bench or floor press | — | — |
+| Overhead press | DB seated or half-kneeling press | — | — |
+| Barbell row | Single-arm DB row (bench-supported) | — | — |
+| TRX row / inverted row | — | Single-arm DB row; inverted row under a sturdy table or a bar in a rack | — |
+| Assisted chin-up | — | — | Eccentric-only chin-ups (jump up, ~3–5 s down); feet-assisted chin-up from a chair |
+| Pallof press | — | Half-kneeling DB or cable-free anti-rotation hold (suitcase hold, single-arm farmer carry) | Same as left |
+| TRX fallout | Ab wheel or stability-ball rollout; long-lever plank | Same as left | — |
+
+**Off-season with dumbbells only:** run the off-season compounds as their DB versions above in a 3×5–8 range (5×5 needs more load than most dumbbell sets go to). When the heaviest dumbbell no longer gets the athlete to the rep target, slow the eccentric, pause at the bottom, or move to the single-leg version before adding reps.
+
 **Off-season:** full 5×5 resumes and general max strength is built. If the athlete's PT has an off-season strengthening block (e.g. posterior/mid-back), it lives in `athlete/` and slots into the strength-led block as a priority.
 
 **Terrain note (position specificity):** the positional adaptation is built primarily by time in the riding position under real conditions; the gym only supports it.

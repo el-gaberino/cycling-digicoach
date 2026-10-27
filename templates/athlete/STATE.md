@@ -5,6 +5,7 @@
 **Last updated:** <YYYY-MM-DD> (<what updated it>).
 
 ## Now
+*Filled at the first check-in.*
 - **Week of <dates>: <tier> tier.** <one line on why>
 - **Week's priority:** <session or frequency floor>
 - **Hard stimuli:** <N planned, sources>
@@ -29,9 +30,9 @@
 | | | | |
 
 ## Season
-| Race | Date | Priority | Expected duration | Notes |
-|---|---|---|---|---|
-| | | A/B/C | | |
+| Race | Date | Priority | Expected duration | Status | Notes |
+|---|---|---|---|---|---|
+| | | A/B/C | | confirmed / unconfirmed | |
 
 ## Open items
 - 

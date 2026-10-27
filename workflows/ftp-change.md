@@ -9,6 +9,7 @@ Engine files (`coaching/`, `library/`, `workflows/`) use zone names and %FTP, ne
 **1. `athlete/PROFILE.md` (the source of truth):**
 - The Physiology table: FTP value(s), LTHR, Max HR, and the "Last FTP test" row with its date and protocol.
 - The power-zones heading (the parenthetical FTP) and all zone bounds, using the standard percentages: Z1 <55%, Z2 56–75%, Z3 76–90%, Sweet Spot 84–97%, Z4 91–105%, Z5 106–120%, Z6 121–150%, Z7 >150%.
+  - **Rounding (no gaps):** each zone's top = FTP × its upper %, **rounded down** to the watt (as intervals.icu does); the next zone starts 1 W above. Z1 runs from 1 W. Sweet Spot overlaps Z3/Z4 by design: FTP × 0.84 to FTP × 0.97, both rounded down. *Example (FTP 280 W):* Z1 1–154, Z2 155–210, Z3 211–252, Z4 253–294, Z5 295–336, Z6 337–420, Z7 421+, SS 235–271.
 - The HR-zones table if LTHR or Max HR changed.
 - Any athlete-specific watt figures elsewhere in PROFILE (e.g. warmup overrides).
 

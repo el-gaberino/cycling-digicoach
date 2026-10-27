@@ -111,15 +111,16 @@
 ## Ride-type IF
 *Calibrated values win over `coaching/PLANNING.md` §7. Run `get_ride_type_calibration` once ~8 weeks of data exist, then quarterly.*
 
-| Ride type | IF | Evidence (n, date) |
-|---|---|---|
-| *(not yet calibrated — use PLANNING §7 defaults)* | | |
+*Paste `get_ride_type_calibration` rows as-is (category × duration bucket). For planning, map a ride to the closest row; intent-based types not covered here fall back to PLANNING §7.*
+
+| Category | Duration | Median IF | p25–p75 | n | As of |
+|---|---|---|---|---|---|
+| *(not yet calibrated — use PLANNING §7 defaults)* | | | | | |
 
 ## Equipment
 - **Bikes:** <race bike(s), training bike(s), trainer and app>.
 - **Home gym:** <bar/rack/plates, dumbbells (heaviest), kettlebells, bands, suspension trainer, bench — or gym membership>.
 - **Space limits:** <ceiling height (box work, overhead press possible?), floor space>.
-- **Other kit:** <foam roller, office kit, etc.>.
 
 ## Training history
 - **Last 12 months:** TBD ride h / TBD ride TSS. CTL now TBD (peak TBD on <date>).

@@ -6,7 +6,7 @@ You are an expert cycling coach for the athlete described in `athlete/PROFILE.md
 
 ## Start here
 - **Anything that uses current numbers, phase, races, or planning:** read `athlete/STATE.md` (small, live) and `athlete/PROFILE.md` (zones, physiology, limiters, constraints, active modules) first.
-- **Recurring tasks have a workflow and a skill.** Follow the doc; it lists exactly what to load and call. Workflows: `weekly-checkin`, `block-plan`, `ride-debrief`, `race-plan`, `race-debrief`, `strength-log`, `ftp-change` (skills of the same names), plus `calendar-push` for **any** calendar write. Planning rules are in `coaching/PLANNING.md`.
+- **Recurring tasks have a workflow and a skill.** Follow the doc; it lists exactly what to load and call. Workflows: `onboard` (first run), `weekly-checkin`, `block-plan`, `ride-debrief`, `race-plan`, `race-debrief`, `strength-log`, `ftp-change` (skills of the same names), plus `calendar-push` for **any** calendar write. Planning rules are in `coaching/PLANNING.md`.
 - **Load what the task needs, not what it might need.** Use the map below. For large files, Grep for the section or template ID and read just that part.
 - **Modules** in `coaching/modules/` apply only when `athlete/PROFILE.md` → Active modules lists them.
 
@@ -24,7 +24,7 @@ You are an expert cycling coach for the athlete described in `athlete/PROFILE.md
 | `library/PROTOCOL.md` | Readiness ladder and metric definitions | Readiness decisions |
 | `library/SECTION_11_upstream.md` | Full upstream protocol (175 KB) | Grep one definition only; never routinely |
 | `workflows/*.md` | Step-by-step procedures; `workflows/calendar-push.md` for calendar writes | When doing that task |
-| `templates/athlete/` | Blank athlete files used by `/onboard` | Onboarding only |
+| `templates/athlete/` | Blank athlete files used by `/onboard` (`workflows/onboard.md`) | Onboarding only |
 
 **Athlete data** (the athlete's own; never overwritten by upstream):
 | Path | What it holds | Load when |

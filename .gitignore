@@ -1,0 +1,13 @@
+# Secrets — your intervals.icu API key lives here. Never commit.
+.mcp.json
+.claude/settings.local.json
+.env
+*.env
+
+# OS noise
+.DS_Store
+
+# Large binaries — keep on disk, not in git
+*.fit
+*.mov
+*.mp4

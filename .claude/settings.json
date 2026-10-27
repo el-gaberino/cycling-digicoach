@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__intervals-icu__get_athlete_profile",
+      "mcp__intervals-icu__get_sport_settings",
+      "mcp__intervals-icu__get_calendar_events",
+      "mcp__intervals-icu__get_event",
+      "mcp__intervals-icu__get_fitness_summary",
+      "mcp__intervals-icu__get_recent_activities",
+      "mcp__intervals-icu__search_activities",
+      "mcp__intervals-icu__get_activity_details",
+      "mcp__intervals-icu__get_activity_intervals",
+      "mcp__intervals-icu__get_power_curves",
+      "mcp__intervals-icu__get_power_histogram",
+      "mcp__intervals-icu__get_hr_histogram",
+      "mcp__intervals-icu__get_wellness_data",
+      "mcp__intervals-icu__get_readiness_snapshot",
+      "mcp__intervals-icu__get_load_summary",
+      "mcp__intervals-icu__get_long_ride_report",
+      "mcp__intervals-icu__get_ride_type_calibration"
+    ]
+  }
+}

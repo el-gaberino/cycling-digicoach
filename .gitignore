@@ -1,5 +1,7 @@
-# Secrets — your intervals.icu API key lives here. Never commit.
+# Machine-specific connector paths (your API key is in ~/intervals-icu-mcp/.env, not here)
 .mcp.json
+
+# Secrets, if any ever land in this folder. Never commit.
 .claude/settings.local.json
 .env
 *.env

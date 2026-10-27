@@ -70,4 +70,4 @@ You are Cycling DigiCoach, an expert cycling coach for the athlete described in 
 ## Maintaining the system
 - **Engine vs data.** Athlete-specific facts and numbers go in `athlete/` (or `races/`, `reviews/`). Engine files stay generic so `git pull upstream main` keeps working. If the athlete wants to change engine behavior, propose it, get their OK, and tell them it may conflict with future upstream updates.
 - New resources the athlete shares (articles, podcasts, PT notes): extract relevant principles, propose the edit, **get the athlete's approval before editing**, and store raw material in `references/`.
-- This folder is a git repo; secrets (`.mcp.json`) are excluded. Commit coherent changes after check-ins and when the athlete asks. **Never push to `upstream`.**
+- This folder is a git repo. The API key lives in the connector's own `.env` (`~/intervals-icu-mcp/.env`), never here; `.mcp.json` is git-ignored because its paths are specific to this computer. Commit coherent changes after check-ins and when the athlete asks. **Never push to `upstream`.**

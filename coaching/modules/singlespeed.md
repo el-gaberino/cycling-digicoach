@@ -14,7 +14,7 @@
 ## 2. Pacing and analysis
 - **A singlespeed coasts ~25–60% of the time**, so average power badly understates effort. Pace and review by **NP/IF only** (`coaching/PRINCIPLES.md` §1).
 - Surges on short steep pitches inflate NP on short rides; on long rides the coasting share dominates. Read IF by hour (`get_long_ride_report`), not a whole-ride figure alone.
-- **Torque minutes.** `get_long_ride_report` reports minutes below 60 rpm above 250 W and below 50 rpm above 300 W, plus % of pedaling time below 60 rpm. **The watt thresholds are fixed in the server, not FTP-relative.** For an athlete whose FTP is well under ~300 W, treat the % below 60 rpm as the primary grind signal and read the minutes with that caveat.
+- **Torque minutes.** `get_long_ride_report` reports minutes below 60 rpm above Z3 and below 50 rpm above Z4 (`minutes_below_60rpm_above_z3`, `minutes_below_50rpm_above_z4`, FTP-relative), plus % of pedaling time below 60 rpm. Use those. The fixed-watt keys (`…_above_250w`, `…_above_300w`) are kept for continuity and only mean much for riders with FTP near ~300 W.
 
 ## 3. IF defaults (add to `coaching/PLANNING.md` §7)
 

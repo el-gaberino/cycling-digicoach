@@ -17,7 +17,7 @@
   - power distribution (P5/P50/P95)
   - off-power %
   - stops
-  - torque minutes (singlespeed module only)
+  - torque minutes above Z3/Z4 (singlespeed module only)
 - **Scoreboard:** mark any item this ride demonstrates (`athlete/STATE.md`).
 
 ## 3. Capture while it's fresh

@@ -25,10 +25,10 @@
 ## 1. Pull data (scoped; one call each)
 | Call | For |
 |---|---|
-| `get_sport_settings` | FTP (indoor/outdoor), LTHR, Max HR, zone bounds. **It may return FTP only.** Whatever's missing becomes an intake question (Q8). |
-| `get_fitness_summary` | CTL and ATL. TSB = CTL − ATL if it isn't returned. |
-| `get_load_summary(start_date=<Monday 12 full weeks ago>, end_date=<last Sunday>)` | **Actual** weekly hours, hard days, longest rides: the basis for the time budget. **Full weeks only.** Report the **median** and the range, not just the mean (one big week skews it). |
-| `get_load_summary(start_date=<Monday ~52 weeks ago>, end_date=<last Sunday>)` | Twelve-month hours, TSS, longest rides, and the median week (~30 KB; read it directly, don't delegate it). |
+| `get_sport_settings` | FTP (indoor/outdoor), LTHR, Max HR, and power/HR zone tables for the Ride group. Older connector versions return FTP only; whatever's missing becomes an intake question (Q8). |
+| `get_fitness_summary` | CTL, ATL, TSB (if TSB is missing, it's CTL − ATL) |
+| `get_load_summary(start_date=<Monday 12 full weeks ago>, end_date=<last Sunday>)` | **Actual** weekly hours, hard days, longest rides: the basis for the time budget. Use `totals.median_ride_hours_full_weeks` and the min/max, not the mean (one big week skews it); weeks marked `partial` don't count. |
+| `get_load_summary(start_date=<Monday ~52 weeks ago>, end_date=<last Sunday>, totals_only=true)` | Twelve-month hours, load, median week, and the five longest rides (~1 KB). |
 | `get_power_curves(days_back=365)` and `get_power_curves(days_back=42)` | Power profile (5 s, 1, 5, 20, 60 min). **Ignore the zone table these return;** zones come from §3. |
 | `get_wellness_data(days_back=28)` | Whether HRV / RHR / sleep sync at all, and the baselines |
 | `get_calendar_events(days_ahead=365, include_descriptions=false)` | Races already on the calendar (RACE_A/B/C). Read the events, not the summary counts. |
@@ -69,7 +69,7 @@ Number the questions so they can answer by number. **"Don't know" and "skip" are
   - `singlespeed` if they race or train singlespeed;
   - `body-care` if they have PT prescriptions or want a daily mobility card on the calendar. Explain it in one line and let them choose.
 - **Time budget — a decision, made with the athlete.** Compare their typical / floor / ceiling with the 12-week median and range. If the stated "normal" is well above what the data shows, **propose** building the typical week from the data ("weeks start from real capacity", `coaching/PLANNING.md`) and say what that means in one line (e.g. "plan for 6 h; anything above is a bonus"). Same check for the floor: if most recent weeks were below it, say so. **Put the proposal in the §5 review as a choice; the athlete decides.**
-- **Zones:** power zones from FTP using the percentages and rounding in `workflows/ftp-change.md` step 1. HR zones from LTHR (sport settings or Q8). If LTHR is unknown, leave HR zones TBD, record the highest HR seen recently as a placeholder Max HR (labeled observed), and suggest a test.
+- **Zones:** power and HR zones from the `get_sport_settings` zone tables (they match intervals.icu). If those are missing, compute power zones from FTP with the percentages and rounding in `workflows/ftp-change.md` step 1, and HR zones from LTHR (Q8). If LTHR is unknown, leave HR zones TBD, record the highest HR seen recently as a placeholder Max HR (labeled observed), and suggest a test.
 - **Ride-type IF:** copy the calibration result (category × duration, median IF, n) into PROFILE if it was run; otherwise leave the table pointing at `coaching/PLANNING.md` §7 defaults.
 - **Strength program:** pick by where the season is (`coaching/STRENGTH_MOBILITY.md` → Strength by phase):
   - **Next A race more than ~16 weeks away:** the off-season (strength-led) program.
@@ -83,7 +83,7 @@ Copy from `templates/athlete/` into `athlete/`. Always: `PROFILE.md`, `STATE.md`
 
 - Replace `<Name>`, dates, and every field you have a value for. **Leave TBD where you don't.** Don't invent numbers (`CLAUDE.md` hard rule 1). Remove template guidance lines that don't apply (e.g. commute lines for a non-commuter).
 - **PROFILE:** everything from steps 1–3.
-- **RACE_HISTORY:** for each target race they've done before, `search_activities(<exact race name>)`; confirm the match with the athlete if the date or distance looks off. For each edition, `get_long_ride_report(id)` gives NP/IF, HR, stops, and temperature; add a projection-table row and state the FTP used. *(`get_activity_details` reports IF as a percent, e.g. 77.9 → 0.78.)* Recaps can wait for a `race-debrief`.
+- **RACE_HISTORY:** for each target race they've done before, `search_activities(<exact race name>)`; confirm the match with the athlete if the date or distance looks off. For each edition, `get_long_ride_report(id)` gives NP/IF, HR, stops, and temperature; add a projection-table row and state the FTP used. *(Older connector versions report IF in `get_activity_details` as a percent, e.g. 77.9 → 0.78.)* Recaps can wait for a `race-debrief`.
 - **STATE:** the season table (races with priority, expected duration, and a status: confirmed / unconfirmed), "Block: not yet planned — run `/block-plan`", the "Now" section left as "filled at the first check-in", and open items (e.g. FTP test due, TBD fields worth filling).
 - **LOG:** first entry, `**<date> — Onboarded.**`: data summary, budget decision and why, modules, data-vs-intake disagreements, open items.
 - **Body Care (if active):** if they shared PT prescriptions, put them in `Daily Body Care.md`; otherwise seed the daily minimum from `coaching/STRENGTH_MOBILITY.md` → Mobility Structure. Render `BODY_CARE_CARDS.md` from it per `workflows/templates/body-care.md`.

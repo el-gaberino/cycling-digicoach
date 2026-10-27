@@ -20,7 +20,7 @@ Pull in voice memos, a wrapper tally, or a crew log if they exist.
   - time over LTHR;
   - off-power %;
   - stops ≥3 min (where and how long);
-  - torque minutes (singlespeed module only);
+  - torque minutes above Z3/Z4 (singlespeed module only);
   - decoupling.
 
   For per-lap or per-landmark splits, add `get_activity_intervals(id)`. Use a subagent with streams only for a question the report can't answer.

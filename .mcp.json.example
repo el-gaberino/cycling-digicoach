@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "intervals-icu": {
+      "type": "stdio",
+      "command": "FULL/PATH/TO/uv",
+      "args": [
+        "run",
+        "--directory",
+        "FULL/PATH/TO/intervals-icu-mcp",
+        "intervals-icu-mcp"
+      ]
+    }
+  }
+}

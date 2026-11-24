@@ -1,5 +1,7 @@
 # Cycling DigiCoach
 
+ALL HAIL THE DIGICOACH. THE MANDELBAUM TO YOUR SIENFELD. 
+
 A self-coaching system for endurance cyclists, run by Claude Code on your own intervals.icu data. Built for road, gravel, and MTB riders racing events of ~2 to 24 hours.
 
 **What it does:**

@@ -8,7 +8,7 @@
 
 **Shell:** on Mac it's zsh; on Windows, Claude Code runs commands in **Git Bash**. So the commands below are the same on both unless a line says otherwise. Don't use PowerShell syntax (`$HOME\…`, `Copy-Item`) in Git Bash.
 
-**After installing anything** (Git, GitHub CLI, uv), the current session may not see it yet. If a fresh install says "command not found", use its full path or have the athlete quit and reopen the app, then start a new session in this folder.
+**After installing anything** (Git, uv), the current session may not see it yet. If a fresh install says "command not found", use its full path or have the athlete quit and reopen the app, then start a new session in this folder.
 
 ---
 
@@ -74,4 +74,4 @@ Tell them, in plain words:
 ## If something breaks later
 - **"intervals-icu tools aren't available":** re-run step 4's check, then step 6. Most often: a new session wasn't started after editing `.mcp.json`, or uv moved.
 - **The connector starts but calls fail with 401:** the API key was regenerated in intervals.icu. Update `.env` (step 4).
-- **`git pull upstream main` says not found or asks for a password:** the GitHub sign-in expired. `gh auth login --web`, then `gh auth setup-git`.
+- **`git pull upstream main` fails:** check the remote with `git remote -v` (it should be `https://github.com/el-gaberino/cycling-digicoach.git`) and the internet connection. The repo is public, so no sign-in is needed.

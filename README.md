@@ -11,7 +11,7 @@ A self-coaching system for endurance cyclists, run by Claude Code on your own in
 **What it isn't:** a human coach, or medical advice. You make the decisions; it gives you the numbers, the trade-offs, and the reasoning.
 
 ## Get started
-Follow **[SETUP.md](SETUP.md)**. You'll need the Claude desktop app (paid plan), an intervals.icu account, and a GitHub account with access to this repo.
+Follow **[SETUP.md](SETUP.md)**. You'll need the Claude desktop app (paid plan), and an intervals.icu account with your rides syncing to it. No GitHub account needed.
 
 ## Day to day
 | Type | When |
